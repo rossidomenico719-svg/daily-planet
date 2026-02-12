@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>Daily Planet - Metropolis Official</title>
+    <style>
+        body { background-color: #f4f1ea; font-family: 'Georgia', serif; color: #333; margin: 0; padding: 20px; }
+        header { text-align: center; border-bottom: 4px double #000; padding-bottom: 20px; margin-bottom: 30px; }
+        
+        /* Globo Rotante */
+        .globe-container { perspective: 1000px; display: flex; justify-content: center; margin-bottom: 10px; }
+        .globe { 
+            width: 60px; height: 60px; background: #2a5298; border-radius: 50%; 
+            position: relative; transform-style: preserve-3d; 
+            animation: rotateGlobe 10s linear infinite;
+            box-shadow: inset -10px -10px 20px rgba(0,0,0,0.5);
+        }
+        @keyframes rotateGlobe { from { transform: rotateY(0deg); } to { transform: rotateY(360deg); } }
+
+        .logo-title { font-size: 70px; font-weight: bold; text-transform: uppercase; margin: 0; letter-spacing: -2px; }
+        .tagline { font-style: italic; border-top: 1px solid #000; border-bottom: 1px solid #000; padding: 5px 0; display: block; margin-top: 10px; }
+        
+        .container { display: grid; grid-template-columns: 3fr 1fr; gap: 30px; max-width: 1200px; margin: auto; }
+        .headline { font-size: 45px; text-transform: uppercase; line-height: 1; margin: 10px 0; font-weight: 900; }
+        .author { font-weight: bold; text-transform: uppercase; font-size: 13px; margin-bottom: 20px; border-bottom: 1px solid #ccc; padding-bottom: 5px; }
+        
+        .main-content { column-count: 2; column-gap: 20px; text-align: justify; line-height: 1.5; }
+        .sidebar { border-left: 2px solid #000; padding-left: 20px; }
+        
+        /* Meteo e Pubblicità */
+        .widget { background: #fff; border: 1px solid #000; padding: 15px; margin-bottom: 20px; box-shadow: 4px 4px 0px #000; }
+        .weather-icon { font-size: 30px; }
+
+        /* Archivio Segreto */
+        #secret-section { background: #000; color: #0f0; padding: 20px; font-family: monospace; margin-top: 40px; text-align: center; border: 2px solid #0f0; }
+        #secretContent { display: none; margin-top: 20px; padding: 10px; border: 1px dashed #0f0; }
+        input { padding: 10px; background: #222; color: #0f0; border: 1px solid #0f0; margin-bottom: 10px; }
+        button { background: #0f0; color: #000; border: none; padding: 10px 20px; cursor: pointer; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<header>
+    <div style="background: #000; color: #fff; padding: 5px; font-weight: bold;">EDIZIONE STRAORDINARIA</div>
+    <div class="globe-container"><div class="globe"></div></div>
+    <h1 class="logo-title">Daily Planet</h1>
+    <span class="tagline">VERITÀ, GIUSTIZIA E IL FUTURO DI METROPOLIS</span>
+</header>
+
+<div class="container">
+    <main>
+        <h2 class="headline">IL CIELO SI TINGE DI ROSSO E BLU: METROPOLIS HA UN NUOVO EROE</h2>
+        <div class="author">Di Lois Lane | Foto di Jimmy Olsen</div>
+        <p class="main-content">
+            Ieri pomeriggio, il centro città è stato testimone di un evento che cambierà la storia per sempre. Un uomo capace di sfidare la gravità ha salvato centinaia di persone dal crollo imminente della LexCorp Tower. Nonostante le domande siano molte, una cosa è certa: non siamo più soli. Il Daily Planet continuerà a indagare sulla vera identità di questo "Super" visitatore.
+        </p>
+        <div style="background: #ddd; height: 300px; border: 1px solid #000; display: flex; align-items: center; justify-content: center;">
+            <p>[Inserisci qui l'immagine della copertina che ti ho creato]</p>
+        </div>
+    </main>
+
+    <aside class="sidebar">
+        <div class="widget">
+            <h3>☀️ METEO METROPOLIS</h3>
+            <div class="weather-icon">☀️ 24°C</div>
+            <p>Cielo limpido (grazie allo spostamento delle nuvole da parte del nostro nuovo amico).</p>
+        </div>
+
+        <div class="widget">
+            <strong>WAYNETECH RADIOS</strong><br>
+            <em>"L'audio del futuro, oggi!"</em>
+        </div>
+    </aside>
+</div>
+
+<section id="secret-section">
+    <h3>🔒 ARCHIVIO CRIPTATO - ACCESSO RISERVATO</h3>
+    <input type="password" id="passInput" placeholder="Inserisci Password (Krypton)">
+    <br>
+    <button onclick="unlock()">DECRIPTA FILE</button>
+    
+    <div id="secretContent">
+        <h4>DOSSIER "THE LAST SON"</h4>
+        <p>> Provenienza: Sistema Stellare di Rao (Distrutto)</p>
+        <p>> Debolezze: Sconosciute (Indagare su minerali verdi)</p>
+        <p>> Identità Civile: In fase di verifica...</p>
+    </div>
+</section>
+
+<script>
+    function unlock() {
+        const pass = document.getElementById('passInput').value;
+        if(pass.toLowerCase() === 'krypton') {
+            document.getElementById('secretContent').style.display = 'block';
+            alert('Accesso autorizzato, Agente.');
+        } else {
+            alert('Accesso negato! Tentativo registrato.');
+        }
+    }
+</script>
+
+</body>
+</html>
